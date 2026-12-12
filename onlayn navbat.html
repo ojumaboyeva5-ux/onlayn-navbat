@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMIÈRE BEAUTY — Onlayn Bron</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #241916;
+            background: radial-gradient(circle at top left, #fff8f5 0%, #fae6de 42%, #f2d0c2 80%, #faeae3 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .serif-title {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .bg-orb-1 {
+            position: fixed;
+            top: -120px;
+            left: -100px;
+            width: 460px;
+            height: 460px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(214, 134, 108, 0.34) 0%, rgba(214, 134, 108, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-orb-2 {
+            position: fixed;
+            bottom: -140px;
+            right: -110px;
+            width: 520px;
+            height: 520px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(186, 106, 128, 0.28) 0%, rgba(186, 106, 128, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 12px 32px -12px rgba(128, 70, 52, 0.14);
+        }
+
+        .interactive-item {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .interactive-item:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px -12px rgba(145, 78, 58, 0.22);
+        }
+
+        .rose-gold-btn {
+            background: linear-gradient(135deg, #cf8870 0%, #ab5f49 55%, #8d4734 100%);
+            box-shadow: 0 10px 22px -6px rgba(158, 84, 63, 0.55);
+            transition: filter 0.2s ease, transform 0.2s ease;
+        }
+
+        .rose-gold-btn:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+        }
+
+        .selected-card {
+            border: 2px solid #b3644e !important;
+            background: linear-gradient(145deg, rgba(255, 247, 243, 0.98), rgba(250, 226, 216, 0.94)) !important;
+            box-shadow: 0 12px 26px -8px rgba(179, 100, 78, 0.36) !important;
+            transform: translateY(-2px);
+        }
+
+        .selected-time {
+            background: linear-gradient(135deg, #cf8870 0%, #9b523e 100%) !important;
+            color: #ffffff !important;
+            font-weight: 700;
+            border-color: transparent !important;
+            box-shadow: 0 8px 18px -4px rgba(155, 82, 62, 0.5);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative">
+
+    <div class="bg-orb-1"></div>
+    <div class="bg-orb-2"></div>
+
+    <!-- Header -->
+    <header class="border-b border-white/70 bg-white/70 backdrop-blur-xl sticky top-0 z-40">
+        <div class="max-w-3xl mx-auto px-4 py-3.5 flex justify-between items-center">
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl rose-gold-btn flex items-center justify-center text-white text-lg">
+                    <i class="fas fa-spa"></i>
+                </div>
+                <div>
+                    <h1 id="display-salon-name" class="serif-title font-bold text-2xl leading-none tracking-wide text-[#241916]">LUMIÈRE BEAUTY</h1>
+                    <p id="display-salon-sub" class="text-[11px] text-[#7a5a52] font-medium mt-0.5">Go‘zallik va parvarish studiyasi</p>
+                </div>
+            </div>
+            <button onclick="openContactModal()" class="text-xs bg-white/90 hover:bg-white text-[#8d4734] px-3.5 py-2.5 rounded-xl border border-[#ebd2c7] font-bold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                <i class="fas fa-phone-alt"></i> <span>Aloqa</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-3xl mx-auto w-full px-4 py-6 space-y-8 relative z-10">
+
+        <!-- Hero Banner -->
+        <div class="glass-card p-6 sm:p-8 rounded-3xl relative overflow-hidden">
+            <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-gradient-to-br from-[#e8b3a0]/40 to-transparent pointer-events-none"></div>
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-[#9b523e] bg-[#f9e5dd] px-3 py-1 rounded-full font-bold">
+                    <i class="fas fa-sparkles text-[10px]"></i> 24/7 Onlayn Bron
+                </span>
+                <span class="inline-flex items-center gap-1 text-[11px] text-[#6d524b] bg-white/80 px-3 py-1 rounded-full font-semibold border border-[#f0dcd4]">
+                    <i class="fas fa-images text-[#b3644e] text-[10px]"></i> Ustalar ishlari va jadvali
+                </span>
+            </div>
+
+            <h2 class="serif-title text-3xl sm:text-4xl font-bold mt-3.5 text-[#241916] leading-tight">
+                O‘zingizga mos go‘zallik vaqtini bir daqiqada band qiling
+            </h2>
+            <p class="text-[#664c45] text-sm mt-2.5 max-w-xl leading-relaxed">
+                Muolaja turini va mutaxassisni tanlang — uning bajargan ishlari va bo‘sh vaqtlari ko‘rinadi. So‘rovingiz salon administratoriga darhol yuboriladi.
+            </p>
+        </div>
+
+        <!-- 1. Xizmatni tanlash -->
+        <section>
+            <div class="flex items-center justify-between mb-3.5">
+                <h3 class="text-base sm:text-lg font-bold flex items-center gap-2.5 text-[#241916]">
+                    <span class="w-7 h-7 rounded-xl rose-gold-btn text-white text-xs flex items-center justify-center font-bold">1</span>
+                    Xizmat turini tanlang
+                </h3>
+                <span class="text-xs text-[#85645c] hidden sm:inline">Narx va davomiylik ko‘rsatilgan</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="service-list"></div>
+        </section>
+
+        <!-- 2. Ustani tanlash -->
+        <section>
+            <h3 class="text-base sm:text-lg font-bold mb-3.5 flex items-center gap-2.5 text-[#241916]">
+                <span class="w-7 h-7 rounded-xl rose-gold-btn text-white text-xs flex items-center justify-center font-bold">2</span>
+                Mutaxassisni tanlang
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5" id="master-list"></div>
+
+            <!-- Tanlangan ustaning bajargan ishlari (Portfolio) -->
+            <div id="master-portfolio-box" class="hidden mt-4 glass-card p-4 sm:p-5 rounded-3xl">
+                <div class="flex justify-between items-center mb-3">
+                    <h4 id="portfolio-title" class="text-sm font-bold text-[#241916] flex items-center gap-2">
+                        <i class="fas fa-camera-retro text-[#b3644e]"></i> <span>Ustaning bajargan ishlari</span>
+                    </h4>
+                    <span id="portfolio-count" class="text-[11px] font-semibold text-[#9b523e] bg-[#f9e5dd] px-2.5 py-0.5 rounded-full"></span>
+                </div>
+                <div id="portfolio-gallery" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+            </div>
+        </section>
+
+        <!-- 3. Sana va Vaqtni tanlash -->
+        <section class="glass-card p-5 sm:p-6 rounded-3xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h3 class="text-base sm:text-lg font-bold flex items-center gap-2.5 text-[#241916]">
+                    <span class="w-7 h-7 rounded-xl rose-gold-btn text-white text-xs flex items-center justify-center font-bold">3</span>
+                    Sana va vaqtni belgilang
+                </h3>
+                <span id="active-master-badge" class="text-xs font-bold text-[#9b523e] bg-[#f9e5dd] px-3 py-1 rounded-full">
+                    Avval mutaxassisni tanlang
+                </span>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-xs font-semibold text-[#6e524b] mb-1.5">Sanani tanlang:</label>
+                <input type="date" id="booking-date" class="w-full sm:w-auto bg-white/95 border border-[#e3cbc1] rounded-xl px-4 py-2.5 text-sm font-semibold text-[#241916] focus:outline-none focus:border-[#b3644e] shadow-sm">
+            </div>
+
+            <label class="block text-xs font-semibold text-[#6e524b] mb-2">Tanlangan mutaxassisning bo‘sh vaqtlari:</label>
+            <div class="grid grid-cols-4 sm:grid-cols-5 gap-2.5" id="time-slots"></div>
+        </section>
+
+        <!-- 4. Mijoz ma'lumotlari -->
+        <section class="glass-card p-5 sm:p-6 rounded-3xl">
+            <h3 class="text-base sm:text-lg font-bold mb-4 flex items-center gap-2.5 text-[#241916]">
+                <span class="w-7 h-7 rounded-xl rose-gold-btn text-white text-xs flex items-center justify-center font-bold">4</span>
+                Ma'lumotlaringizni kiriting
+            </h3>
+            <div class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-[#6e524b] mb-1">Ismingiz</label>
+                        <input type="text" id="client-name" placeholder="Masalan: Madinaxon" class="w-full bg-white/95 border border-[#e3cbc1] rounded-xl px-4 py-3 text-sm text-[#241916] focus:outline-none focus:border-[#b3644e]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#6e524b] mb-1">Telefon raqamingiz</label>
+                        <input type="tel" id="client-phone" placeholder="+998 90 123 45 67" class="w-full bg-white/95 border border-[#e3cbc1] rounded-xl px-4 py-3 text-sm text-[#241916] focus:outline-none focus:border-[#b3644e]">
+                    </div>
+                </div>
+
+                <div id="summary-box" class="hidden p-4 rounded-2xl bg-white/85 border border-[#ebd2c7] text-xs text-[#4a3631] space-y-2">
+                    <p class="font-bold text-[#241916] text-[11px] uppercase tracking-wider">Tanlangan bron xulosasi</p>
+                    <p class="flex justify-between gap-2"><span>Xizmat:</span> <strong id="sum-service" class="text-[#9b523e] text-right">-</strong></p>
+                    <p class="flex justify-between gap-2"><span>Davomiyligi:</span> <strong id="sum-duration" class="text-[#9b523e] text-right">-</strong></p>
+                    <p class="flex justify-between gap-2"><span>Mutaxassis:</span> <strong id="sum-master" class="text-[#9b523e] text-right">-</strong></p>
+                    <p class="flex justify-between gap-2"><span>Sana va vaqt:</span> <strong id="sum-datetime" class="text-[#9b523e] text-right">-</strong></p>
+                </div>
+
+                <button onclick="submitBooking()" id="submit-btn" class="w-full rose-gold-btn text-white font-bold py-4 rounded-2xl text-sm tracking-wider uppercase cursor-pointer">
+                    <i class="fas fa-calendar-check mr-1.5"></i> BRON QILISH
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/70 py-5 px-4 text-xs text-[#7a5a52] mt-10 bg-white/65 backdrop-blur-md relative z-10">
+        <div class="max-w-3xl mx-auto flex flex-wrap justify-between items-center gap-3">
+            <div class="space-y-1">
+                <p id="footer-copy">© 2026 Lumière Beauty Studio.</p>
+                <p id="footer-address" class="text-[11px] text-[#8c6b63]"><i class="fas fa-map-marker-alt text-[#b3644e] mr-1"></i> <span>Manzil ko‘rsatilmagan</span></p>
+            </div>
+            <div class="flex items-center gap-2">
+                <a id="footer-ig" href="#" target="_blank" class="hidden bg-white/90 hover:bg-white text-[#8d4734] p-2 rounded-xl border border-[#ebd2c7] shadow-sm" title="Instagram"><i class="fab fa-instagram text-sm"></i></a>
+                <a id="footer-tg" href="#" target="_blank" class="hidden bg-white/90 hover:bg-white text-[#8d4734] p-2 rounded-xl border border-[#ebd2c7] shadow-sm" title="Telegram"><i class="fab fa-telegram-plane text-sm"></i></a>
+                <button onclick="openAdminAuth()" class="text-[#7c5b53] hover:text-[#9b523e] font-semibold transition flex items-center gap-1.5 cursor-pointer bg-white/85 px-3.5 py-2 rounded-xl border border-[#ebd2c7] shadow-sm">
+                    <i class="fas fa-lock text-[11px]"></i> Admin
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Rasmni kattalashtirib ko'rish oynasi -->
+    <div id="lightbox-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4" onclick="closeModal('lightbox-modal')">
+        <div class="max-w-lg w-full bg-white rounded-3xl p-3 shadow-2xl space-y-2" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Ish namunasi" class="w-full max-h-[75vh] object-cover rounded-2xl">
+            <div class="flex justify-between items-center px-2 py-1">
+                <span id="lightbox-caption" class="text-xs font-semibold text-[#241916]"></span>
+                <button onclick="closeModal('lightbox-modal')" class="text-xs bg-[#fdf6f3] border border-[#e3cbc1] px-3 py-1.5 rounded-xl font-bold text-[#8d4734] cursor-pointer">Yopish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aloqa va Manzil Modal oynasi -->
+    <div id="contact-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 px-4">
+        <div class="bg-white border border-[#ead2c7] p-6 rounded-3xl max-w-sm w-full space-y-4 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-[#f0e0d9] pb-2.5">
+                <h3 class="serif-title text-2xl font-bold text-[#241916]">Biz bilan bog‘lanish</h3>
+                <button onclick="closeModal('contact-modal')" class="text-stone-400 hover:text-black text-2xl leading-none">&times;</button>
+            </div>
+            <p id="modal-address-text" class="text-xs text-[#664c45] leading-relaxed"><i class="fas fa-map-marker-alt text-[#b3644e] mr-1.5"></i> <span>Manzil</span></p>
+
+            <div class="space-y-2.5">
+                <a id="modal-call-link" href="tel:+998901234567" class="w-full rose-gold-btn text-white py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+                    <i class="fas fa-phone-alt"></i> <span id="modal-phone-label">Qo‘ng‘iroq qilish</span>
+                </a>
+                <a id="modal-map-link" href="#" target="_blank" class="hidden w-full bg-[#fdf6f3] hover:bg-[#fae7df] text-[#8d4734] border border-[#e3cbc1] py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+                    <i class="fas fa-location-dot"></i> Xaritada ochish
+                </a>
+                <div class="grid grid-cols-2 gap-2">
+                    <a id="modal-ig-link" href="#" target="_blank" class="hidden bg-[#fdf6f3] hover:bg-[#fae7df] text-[#241916] border border-[#e3cbc1] py-2.5 rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5">
+                        <i class="fab fa-instagram text-pink-600"></i> Instagram
+                    </a>
+                    <a id="modal-tg-link" href="#" target="_blank" class="hidden bg-[#fdf6f3] hover:bg-[#fae7df] text-[#241916] border border-[#e3cbc1] py-2.5 rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5">
+                        <i class="fab fa-telegram text-sky-600"></i> Telegram
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tasdiqlash Modal oynasi -->
+    <div id="success-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 px-4">
+        <div class="bg-white border border-[#ead2c7] p-7 rounded-3xl max-w-sm w-full text-center space-y-4 shadow-2xl">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 class="serif-title text-2xl font-bold text-[#241916]">Bron qabul qilindi!</h3>
+            <p class="text-sm text-[#664c45]">So‘rovingiz salon administratoriga yuborildi va tanlangan vaqt band qilindi.</p>
+            <button onclick="closeModal('success-modal')" class="w-full rose-gold-btn text-white py-3 rounded-xl font-bold text-sm">Yopish</button>
+        </div>
+    </div>
+
+    <!-- PIN-kod Modal oynasi -->
+    <div id="pin-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 px-4">
+        <div class="bg-white border border-[#ead2c7] p-6 rounded-3xl max-w-xs w-full text-center space-y-4 shadow-2xl">
+            <h3 class="text-lg font-bold text-[#241916]">Admin panelga kirish</h3>
+            <p class="text-xs text-[#7a5a52]">PIN-kodni kiriting (Standart: 1234)</p>
+            <input type="password" id="pin-input" maxlength="8" placeholder="••••" class="w-full text-center text-2xl tracking-widest bg-[#fdf6f3] border border-[#e3cbc1] rounded-xl py-2.5 focus:outline-none focus:border-[#b3644e]">
+            <div class="flex gap-2">
+                <button onclick="closeModal('pin-modal')" class="w-1/2 bg-stone-200 text-stone-700 py-2.5 rounded-xl font-semibold text-sm">Bekor qilish</button>
+                <button onclick="verifyPin()" class="w-1/2 rose-gold-btn text-white py-2.5 rounded-xl font-semibold text-sm">Kirish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL MODAL -->
+    <div id="admin-modal" class="fixed inset-0 bg-black/65 backdrop-blur-sm hidden items-center justify-center z-50 p-3 overflow-y-auto">
+        <div class="bg-white border border-[#ead2c7] rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-6 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-[#f0e0d9] pb-3">
+                <h2 class="text-xl font-extrabold text-[#241916]"><i class="fas fa-sliders-h text-[#b3644e] mr-2"></i>Salon Boshqaruv Paneli</h2>
+                <button onclick="closeModal('admin-modal')" class="text-stone-400 hover:text-black text-2xl leading-none">&times;</button>
+            </div>
+
+            <!-- 1. Salon va Aloqa -->
+            <div class="space-y-3">
+                <h3 class="font-bold text-xs text-[#9b523e] uppercase tracking-wider">1. Salon va Aloqa ma'lumotlari</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs text-stone-500">Salon nomi</label>
+                        <input type="text" id="adm-salon-name" class="w-full bg-[#fdf6f3] border border-[#e3cbc1] rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs text-stone-500">Qisqa tavsif</label>
+                        <input type="text" id="adm-salon-sub" class="w-full bg-[#fdf6f3] border border-[#e3cbc1] rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs text-stone-500">Telefon raqam</label>
+                        <input type="text" id="adm-salon-phone" class="w-full bg-[#fdf6f3] border border-[#e3cbc1] rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs text-stone-500">Yangi Admin PIN-kod</label>
+                        <input type="text" id="adm-pin" class="w-full bg-[#fdf6f3] border border-[#e3cbc1] rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs text-stone-500">Manzil matni</label>
+                        <input type="text" id="adm-address" placeholder="Masalan: Amir Temur ko‘chasi, 12-uy" class="w-full bg-[#fdf6f3] border border-[#e3cbc1] rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs text-stone-500">Xarita havolasi (Google/Yandex Maps)</label>
+                        <input type="url" id="adm-map-url" placeholder="https://maps.google.com/..." class="w-full bg-[#fdf6f3] border border-[#e3cbc1] rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs text-stone-500">Instagram havolasi</label>
+                        <input type="url" id="adm-ig-url" placeholder="https://instagram.com/salon_nomi" class="w-full bg-[#fdf6f3] border border-[#e3cbc1] rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs text-stone-500">Telegram havolasi</label>
+                        <input type="url" id="adm-tg-url" placeholder="https://t.me/salon_admin" class="w-full bg-[#fdf6f3] border border-[#e3cbc1] rounded-xl px-3 py-2 text-sm">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Xizmatlar -->
+            <div class="space-y-3 border-t border-[#f0e0d9] pt-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-bold text-xs text-[#9b523e] uppercase tracking-wider">2. Xizmatlar, Davomiylik va Narxlar</h3>
+                    <button onclick="addServiceRow()" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg font-semibold cursor-pointer">+ Xizmat qo‘shish</button>
+                </div>
+                <div id="adm-services-container" class="space-y-2"></div>
+            </div>
+
+            <!-- 3. Mutaxassislar, Rasm, Bajargan ishlari va Bo'sh vaqtlar -->
+            <div class="space-y-3 border-t border-[#f0e0d9] pt-4">
+                <div class="flex justify-between items-center gap-2">
+                    <div>
+                        <h3 class="font-bold text-xs text-[#9b523e] uppercase tracking-wider">3. Mutaxassislar, Bajargan ishlari va Vaqtlari</h3>
+                        <p class="text-[11px] text-stone-500">Har bir usta uchun o‘zi bajargan ishlar rasmini yuklang va bo‘sh soatlarni yozing</p>
+                    </div>
+                    <button onclick="addMasterRow()" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg font-semibold shrink-0 cursor-pointer">+ Usta qo‘shish</button>
+                </div>
+                <div id="adm-masters-container" class="space-y-3"></div>
+            </div>
+
+            <!-- 4. Bronlar ro'yxati -->
+            <div class="space-y-3 border-t border-[#f0e0d9] pt-4">
+                <h3 class="font-bold text-xs text-[#9b523e] uppercase tracking-wider">4. Qabul qilingan bronlar va Band vaqtlar</h3>
+                <div id="adm-bookings-container" class="space-y-2 max-h-48 overflow-y-auto"></div>
+            </div>
+
+            <!-- 5. Telegram Bot -->
+            <div class="space-y-3 border-t border-[#f0e0d9] pt-4 bg-[#fdf6f3] p-4 rounded-2xl">
+                <h3 class="font-bold text-xs text-[#9b523e] uppercase tracking-wider"><i class="fab fa-telegram mr-1"></i> 5. Telegram Botga ulash</h3>
+                <p class="text-xs text-stone-600">Buyurtmalar Telegramga kelishi uchun <b>@BotFather</b> dan olingan Token va <b>@userinfobot</b> dan olingan Chat ID ni kiriting:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs text-stone-500">Bot Token</label>
+                        <input type="text" id="adm-bot-token" placeholder="123456789:AAH..." class="w-full bg-white border border-[#e3cbc1] rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs text-stone-500">Chat ID (yoki Guruh ID)</label>
+                        <input type="text" id="adm-chat-id" placeholder="987654321" class="w-full bg-white border border-[#e3cbc1] rounded-xl px-3 py-2 text-sm">
+                    </div>
+                </div>
+                <button onclick="testTelegram()" type="button" class="text-xs bg-sky-600 hover:bg-sky-700 text-white px-3.5 py-2 rounded-xl font-semibold cursor-pointer">
+                    <i class="fas fa-paper-plane mr-1"></i> Telegramni tekshirish (Test xabar)
+                </button>
+            </div>
+
+            <!-- Saqlash tugmalari -->
+            <div class="space-y-2 pt-2 border-t border-[#f0e0d9]">
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="saveAdminSettings()" class="flex-1 rose-gold-btn text-white py-3 rounded-xl font-bold text-sm cursor-pointer">
+                        O‘ZGARISHLARNI SAQLASH
+                    </button>
+                    <button onclick="exportHtmlFile()" class="bg-stone-800 hover:bg-black text-white px-4 py-3 rounded-xl font-semibold text-xs cursor-pointer">
+                        <i class="fas fa-download mr-1"></i> Tayyor faylni yuklash
+                    </button>
+                </div>
+                <p class="text-[11px] text-stone-500">Eslatma: Xaridorga fayl berishdan oldin Token/Chat ID ni xaridorning ma'lumotiga almashtirib, keyin «Tayyor faylni yuklash» ni bosing.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_DATA = {
+            salonName: "LUMIÈRE BEAUTY",
+            salonSub: "Go‘zallik va parvarish studiyasi",
+            salonPhone: "+998901234567",
+            address: "Amir Temur ko‘chasi, 12-uy",
+            mapUrl: "",
+            igUrl: "",
+            tgUrl: "",
+            pin: "1234",
+            botToken: "",
+            chatId: "",
+            services: [
+                { name: "Soch turmagi va parvarish", duration: "45 daqiqa", desc: "Kesish va yotqizish", price: "120 000 so‘m" },
+                { name: "Manikyur va gel-lak", duration: "60 daqiqa", desc: "Tozalash va qoplama", price: "110 000 so‘m" },
+                { name: "Qosh korreksiyasi", duration: "40 daqiqa", desc: "Shakl berish va bo‘yash", price: "95 000 so‘m" },
+                { name: "Kunduzgi / Kechki makiyaj", duration: "60 daqiqa", desc: "Tabiiy yoki bayramona", price: "180 000 so‘m" }
+            ],
+            masters: [
+                {
+                    name: "Madina",
+                    role: "Soch stilisti",
+                    photo: "",
+                    works: [],
+                    times: ["09:30", "11:00", "14:00", "16:30", "18:30"]
+                },
+                {
+                    name: "Nilufar",
+                    role: "Nail-master",
+                    photo: "",
+                    works: [],
+                    times: ["10:00", "12:00", "15:00", "17:30", "19:30"]
+                },
+                {
+                    name: "Kamola",
+                    role: "Vizajist va brow",
+                    photo: "",
+                    works: [],
+                    times: ["11:00", "13:00", "14:30", "16:00", "18:00"]
+                }
+            ],
+            bookings: []
+        };
+
+        let appData = JSON.parse(localStorage.getItem('salon_booking_data_v5')) || JSON.parse(JSON.stringify(DEFAULT_DATA));
+        if (!Array.isArray(appData.bookings)) appData.bookings = [];
+        appData.masters.forEach(m => { if (!Array.isArray(m.works)) m.works = []; });
+
+        let selectedServiceIndex = null;
+        let selectedMasterIndex = null;
+        let selectedTime = "";
+
+        const dateInput = document.getElementById('booking-date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+        dateInput.min = today;
+
+        function persistData() {
+            try {
+                localStorage.setItem('salon_booking_data_v5', JSON.stringify(appData));
+            } catch (e) {
+                alert("Brauzer xotirasi to‘ldi! Juda katta hajmli rasmlar yuklangan bo‘lishi mumkin — kichikroq rasmlar tanlang.");
+            }
+        }
+
+        function isSlotPassedToday(dateStr, timeStr) {
+            if (dateStr !== today) return false;
+            const parts = String(timeStr).split(':');
+            if (parts.length !== 2) return false;
+            const slotHour = parseInt(parts[0], 10);
+            const slotMin = parseInt(parts[1], 10);
+            if (Number.isNaN(slotHour) || Number.isNaN(slotMin)) return false;
+
+            const now = new Date();
+            const nowMinutes = now.getHours() * 60 + now.getMinutes();
+            const slotMinutes = slotHour * 60 + slotMin;
+            return slotMinutes <= nowMinutes;
+        }
+
+        function isSlotBooked(dateStr, masterIndex, timeStr) {
+            return appData.bookings.some(b =>
+                b.status !== 'cancelled' &&
+                b.date === dateStr &&
+                b.masterIndex === masterIndex &&
+                b.time === timeStr
+            );
+        }
+
+        function isSlotUnavailable(dateStr, masterIndex, timeStr) {
+            return isSlotBooked(dateStr, masterIndex, timeStr) || isSlotPassedToday(dateStr, timeStr);
+        }
+
+        function renderPage() {
+            document.title = `${appData.salonName} — Onlayn Bron`;
+            document.getElementById('display-salon-name').innerText = appData.salonName;
+            document.getElementById('display-salon-sub').innerText = appData.salonSub;
+            document.getElementById('footer-copy').innerText = `© 2026 ${appData.salonName}. Barcha huquqlar himoyalangan.`;
+            document.querySelector('#footer-address span').innerText = appData.address || "Manzil ko‘rsatilmagan";
+
+            const igFooter = document.getElementById('footer-ig');
+            const tgFooter = document.getElementById('footer-tg');
+            if (appData.igUrl) { igFooter.href = appData.igUrl; igFooter.classList.remove('hidden'); } else { igFooter.classList.add('hidden'); }
+            if (appData.tgUrl) { tgFooter.href = appData.tgUrl; tgFooter.classList.remove('hidden'); } else { tgFooter.classList.add('hidden'); }
+
+            // Xizmatlar
+            const serviceList = document.getElementById('service-list');
+            serviceList.innerHTML = appData.services.map((s, sIdx) => {
+                const dur = s.duration || "45 daqiqa";
+                const subText = [dur, s.desc].filter(Boolean).join(" • ");
+                const activeClass = selectedServiceIndex === sIdx ? "selected-card" : "";
+                return `
+                    <div onclick="selectServiceByIndex(${sIdx})" class="service-card glass-card interactive-item cursor-pointer p-4 rounded-2xl hover:border-[#cf8870] flex justify-between items-center gap-2 ${activeClass}">
+                        <div>
+                            <h4 class="font-bold text-sm text-[#241916]">${escapeHtml(s.name)}</h4>
+                            <p class="text-xs text-[#7a5a52] mt-0.5">${escapeHtml(subText)}</p>
+                        </div>
+                        <span class="text-[#9b523e] bg-[#f9e5dd] px-3 py-1.5 rounded-xl font-bold text-xs whitespace-nowrap">${escapeHtml(s.price)}</span>
+                    </div>
+                `;
+            }).join('');
+
+            // Ustalar
+            const masterList = document.getElementById('master-list');
+            masterList.innerHTML = appData.masters.map((m, idx) => {
+                const avatarHtml = m.photo
+                    ? `<img src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.name)}" class="w-16 h-16 mx-auto rounded-2xl object-cover mb-2.5 border border-[#e3cbc1] shadow-sm">`
+                    : `<div class="w-16 h-16 mx-auto rounded-2xl rose-gold-btn flex items-center justify-center text-xl font-bold text-white mb-2.5">${escapeHtml(m.name.charAt(0).toUpperCase())}</div>`;
+
+                const freeCount = (m.times || []).filter(t => !isSlotUnavailable(dateInput.value, idx, t)).length;
+                const worksCount = (m.works || []).length;
+                const activeClass = selectedMasterIndex === idx ? "selected-card" : "";
+
+                return `
+                    <div onclick="selectMasterByIndex(${idx})" class="master-card glass-card interactive-item cursor-pointer p-4 rounded-2xl text-center hover:border-[#cf8870] ${activeClass}">
+                        ${avatarHtml}
+                        <h4 class="font-bold text-sm text-[#241916]">${escapeHtml(m.name)}</h4>
+                        <p class="text-[11px] text-[#7a5a52] mt-0.5">${escapeHtml(m.role)}</p>
+                        <div class="mt-2 flex flex-col gap-0.5">
+                            <span class="text-[10px] text-[#9b523e] font-semibold">${freeCount} ta bo‘sh vaqt</span>
+                            <span class="text-[10px] text-[#6d524b]">${worksCount} ta ish namunasi</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            renderPortfolioForMaster();
+            renderTimeSlotsForMaster();
+        }
+
+        function renderPortfolioForMaster() {
+            const box = document.getElementById('master-portfolio-box');
+            const gallery = document.getElementById('portfolio-gallery');
+            const titleEl = document.querySelector('#portfolio-title span');
+            const countEl = document.getElementById('portfolio-count');
+
+            if (selectedMasterIndex === null || !appData.masters[selectedMasterIndex]) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            const master = appData.masters[selectedMasterIndex];
+            const works = master.works || [];
+            box.classList.remove('hidden');
+            titleEl.innerText = `${master.name} bajargan ishlar`;
+            countEl.innerText = `${works.length} ta rasm`;
+
+            if (!works.length) {
+                gallery.innerHTML = `<p class="col-span-2 sm:col-span-4 text-xs text-[#7a5a52] py-2">Bu mutaxassis uchun hozircha ish namunalari yuklanmagan.</p>`;
+                return;
+            }
+
+            gallery.innerHTML = works.map((imgSrc, wIdx) => `
+                <div onclick="openLightboxByIndex(${selectedMasterIndex}, ${wIdx})" class="group relative rounded-2xl overflow-hidden border border-[#e6cfc5] bg-white cursor-pointer aspect-square shadow-sm">
+                    <img src="${escapeHtml(imgSrc)}" alt="Ish #${wIdx + 1}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition flex items-end justify-end p-2">
+                        <span class="bg-white/90 text-[#241916] text-[10px] font-bold px-2 py-0.5 rounded-lg opacity-0 group-hover:opacity-100 transition">Ko‘rish</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openLightboxByIndex(masterIdx, workIdx) {
+            const master = appData.masters[masterIdx];
+            if (!master || !master.works || !master.works[workIdx]) return;
+            document.getElementById('lightbox-img').src = master.works[workIdx];
+            document.getElementById('lightbox-caption').innerText = `${master.name} — ish #${workIdx + 1}`;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+            document.getElementById('lightbox-modal').classList.add('flex');
+        }
+
+        function renderTimeSlotsForMaster() {
+            const timeSlots = document.getElementById('time-slots');
+            const badge = document.getElementById('active-master-badge');
+
+            if (selectedMasterIndex === null || !appData.masters[selectedMasterIndex]) {
+                badge.innerText = "Avval mutaxassisni tanlang";
+                timeSlots.innerHTML = `<p class="col-span-4 sm:col-span-5 text-xs text-[#7a5a52] py-2">Ustani tanlaganingizda uning bo‘sh vaqtlari shu yerda chiqadi.</p>`;
+                return;
+            }
+
+            const master = appData.masters[selectedMasterIndex];
+            badge.innerText = `${master.name} (${dateInput.value})`;
+
+            const times = master.times || [];
+            if (!times.length) {
+                timeSlots.innerHTML = `<p class="col-span-4 sm:col-span-5 text-xs text-[#7a5a52] py-2">Bu mutaxassis uchun hozircha vaqt kiritilmagan.</p>`;
+                return;
+            }
+
+            timeSlots.innerHTML = times.map((t, tIdx) => {
+                const booked = isSlotBooked(dateInput.value, selectedMasterIndex, t);
+                const passed = isSlotPassedToday(dateInput.value, t);
+                if (booked || passed) {
+                    const reason = booked ? "Band" : "O‘tib ketgan";
+                    return `<button type="button" disabled class="py-2.5 rounded-xl bg-stone-200/80 border border-stone-300 text-xs font-semibold text-stone-400 cursor-not-allowed line-through" title="${reason}">${escapeHtml(t)}</button>`;
+                }
+                const activeClass = selectedTime === t ? "selected-time" : "bg-white/90 border-[#e6cfc5] text-[#241916] hover:border-[#cf8870] interactive-item";
+                return `<button type="button" onclick="selectTimeByIndex(${tIdx})" class="time-btn py-2.5 rounded-xl border text-sm font-semibold cursor-pointer ${activeClass}">${escapeHtml(t)}</button>`;
+            }).join('');
+        }
+
+        function escapeHtml(text) {
+            return String(text || "").replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function updateSummary() {
+            const box = document.getElementById('summary-box');
+            const serviceObj = selectedServiceIndex !== null ? appData.services[selectedServiceIndex] : null;
+            const masterObj = selectedMasterIndex !== null ? appData.masters[selectedMasterIndex] : null;
+
+            if (serviceObj || masterObj || selectedTime) {
+                box.classList.remove('hidden');
+                document.getElementById('sum-service').innerText = serviceObj ? `${serviceObj.name} (${serviceObj.price})` : 'Tanlanmagan';
+                document.getElementById('sum-duration').innerText = serviceObj ? (serviceObj.duration || '45 daqiqa') : '-';
+                document.getElementById('sum-master').innerText = masterObj ? `${masterObj.name} (${masterObj.role})` : 'Tanlanmagan';
+                document.getElementById('sum-datetime').innerText = `${dateInput.value} | ${selectedTime || 'Vaqt tanlanmagan'}`;
+            }
+        }
+
+        function selectServiceByIndex(sIdx) {
+            if (!appData.services[sIdx]) return;
+            selectedServiceIndex = sIdx;
+            renderPage();
+            updateSummary();
+        }
+
+        function selectMasterByIndex(idx) {
+            if (!appData.masters[idx]) return;
+            selectedMasterIndex = idx;
+            selectedTime = "";
+            renderPage();
+            updateSummary();
+        }
+
+        function selectTimeByIndex(tIdx) {
+            if (selectedMasterIndex === null || !appData.masters[selectedMasterIndex]) return;
+            const timeVal = (appData.masters[selectedMasterIndex].times || [])[tIdx];
+            if (!timeVal) return;
+            selectedTime = timeVal;
+            renderTimeSlotsForMaster();
+            updateSummary();
+        }
+
+        dateInput.addEventListener('change', () => {
+            selectedTime = "";
+            renderPage();
+            updateSummary();
+        });
+
+        function openContactModal() {
+            document.querySelector('#modal-address-text span').innerText = appData.address || "Manzil ko‘rsatilmagan";
+            document.getElementById('modal-call-link').href = `tel:${appData.salonPhone}`;
+            document.getElementById('modal-phone-label').innerText = `Qo‘ng‘iroq: ${appData.salonPhone}`;
+
+            const mapLink = document.getElementById('modal-map-link');
+            const igLink = document.getElementById('modal-ig-link');
+            const tgLink = document.getElementById('modal-tg-link');
+
+            if (appData.mapUrl) { mapLink.href = appData.mapUrl; mapLink.classList.remove('hidden'); } else { mapLink.classList.add('hidden'); }
+            if (appData.igUrl) { igLink.href = appData.igUrl; igLink.classList.remove('hidden'); igLink.classList.add('flex'); } else { igLink.classList.add('hidden'); igLink.classList.remove('flex'); }
+            if (appData.tgUrl) { tgLink.href = appData.tgUrl; tgLink.classList.remove('hidden'); tgLink.classList.add('flex'); } else { tgLink.classList.add('hidden'); tgLink.classList.remove('flex'); }
+
+            document.getElementById('contact-modal').classList.remove('hidden');
+            document.getElementById('contact-modal').classList.add('flex');
+        }
+
+        async function submitBooking() {
+            const name = document.getElementById('client-name').value.trim();
+            const phone = document.getElementById('client-phone').value.trim();
+            const date = dateInput.value;
+            const digitsCount = phone.replace(/\D/g, '').length;
+
+            if (selectedServiceIndex === null || selectedMasterIndex === null || !selectedTime || !name || !phone) {
+                alert("Iltimos, xizmat, mutaxassis, vaqt hamda ism va telefoningizni kiriting!");
+                return;
+            }
+
+            if (digitsCount < 9) {
+                alert("Iltimos, to‘g‘ri telefon raqam kiriting (kamida 9 ta raqam).");
+                return;
+            }
+
+            if (isSlotUnavailable(date, selectedMasterIndex, selectedTime)) {
+                alert("Kechirasiz, bu vaqt allaqachon band qilingan yoki o‘tib ketgan. Boshqa vaqt tanlang.");
+                renderTimeSlotsForMaster();
+                return;
+            }
+
+            const serviceObj = appData.services[selectedServiceIndex];
+            const masterObj = appData.masters[selectedMasterIndex];
+            const masterLabel = `${masterObj.name} (${masterObj.role})`;
+            const durationText = serviceObj.duration || "45 daqiqa";
+
+            const btn = document.getElementById('submit-btn');
+            btn.innerHTML = "YUBORILMOQDA...";
+            btn.disabled = true;
+
+            const message = `✨ *YANGI BRON — ${appData.salonName}*\n\n` +
+                            `👩🏻 *Mijoz:* ${name}\n` +
+                            `📞 *Telefon:* ${phone}\n` +
+                            `💅 *Xizmat:* ${serviceObj.name} (${serviceObj.price})\n` +
+                            `⏳ *Davomiyligi:* ${durationText}\n` +
+                            `💄 *Mutaxassis:* ${masterLabel}\n` +
+                            `📅 *Sana:* ${date}\n` +
+                            `⏰ *Vaqt:* ${selectedTime}`;
+
+            if (appData.botToken && appData.chatId) {
+                try {
+                    const res = await fetch(`https://api.telegram.org/bot${appData.botToken}/sendMessage`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            chat_id: appData.chatId,
+                            text: message,
+                            parse_mode: 'Markdown'
+                        })
+                    });
+                    const data = await res.json();
+                    if (!data.ok) {
+                        alert("Telegram xatoligi: " + data.description + "\n\nBron bekor qilindi. Bot Token va Chat ID ni tekshiring.");
+                        btn.innerHTML = '<i class="fas fa-calendar-check mr-1.5"></i> BRON QILISH';
+                        btn.disabled = false;
+                        return;
+                    }
+                } catch (error) {
+                    alert("Internet yoki Telegram ulanishida xatolik yuz berdi. Bron yuborilmadi.");
+                    btn.innerHTML = '<i class="fas fa-calendar-check mr-1.5"></i> BRON QILISH';
+                    btn.disabled = false;
+                    return;
+                }
+            }
+
+            appData.bookings.unshift({
+                id: Date.now(),
+                name,
+                phone,
+                service: serviceObj.name,
+                price: serviceObj.price,
+                masterIndex: selectedMasterIndex,
+                masterLabel,
+                date,
+                time: selectedTime,
+                status: 'new'
+            });
+            persistData();
+
+            selectedTime = "";
+            document.getElementById('client-name').value = "";
+            document.getElementById('client-phone').value = "";
+            renderPage();
+
+            document.getElementById('success-modal').classList.remove('hidden');
+            document.getElementById('success-modal').classList.add('flex');
+
+            btn.innerHTML = '<i class="fas fa-calendar-check mr-1.5"></i> BRON QILISH';
+            btn.disabled = false;
+        }
+
+        function openAdminAuth() {
+            document.getElementById('pin-input').value = "";
+            document.getElementById('pin-modal').classList.remove('hidden');
+            document.getElementById('pin-modal').classList.add('flex');
+        }
+
+        function verifyPin() {
+            const entered = document.getElementById('pin-input').value;
+            if (entered === appData.pin) {
+                closeModal('pin-modal');
+                openAdminPanel();
+            } else {
+                alert("PIN-kod noto‘g‘ri!");
+            }
+        }
+
+        function openAdminPanel() {
+            document.getElementById('adm-salon-name').value = appData.salonName;
+            document.getElementById('adm-salon-sub').value = appData.salonSub;
+            document.getElementById('adm-salon-phone').value = appData.salonPhone;
+            document.getElementById('adm-address').value = appData.address || "";
+            document.getElementById('adm-map-url').value = appData.mapUrl || "";
+            document.getElementById('adm-ig-url').value = appData.igUrl || "";
+            document.getElementById('adm-tg-url').value = appData.tgUrl || "";
+            document.getElementById('adm-pin').value = appData.pin;
+            document.getElementById('adm-bot-token').value = appData.botToken;
+            document.getElementById('adm-chat-id').value = appData.chatId;
+
+            const sContainer = document.getElementById('adm-services-container');
+            sContainer.innerHTML = "";
+            appData.services.forEach(s => addServiceRow(s.name, s.duration || "45 daqiqa", s.desc || "", s.price));
+
+            const mContainer = document.getElementById('adm-masters-container');
+            mContainer.innerHTML = "";
+            appData.masters.forEach(m => addMasterRow(m.name, m.role, m.photo || "", m.works || [], (m.times || []).join(', ')));
+
+            renderAdminBookings();
+
+            document.getElementById('admin-modal').classList.remove('hidden');
+            document.getElementById('admin-modal').classList.add('flex');
+        }
+
+        function renderAdminBookings() {
+            const container = document.getElementById('adm-bookings-container');
+            const activeBookings = appData.bookings.filter(b => b.status !== 'cancelled');
+            if (!activeBookings.length) {
+                container.innerHTML = `<p class="text-xs text-stone-500 bg-[#fdf6f3] p-3 rounded-xl">Hozircha bronlar yo‘q.</p>`;
+                return;
+            }
+
+            container.innerHTML = activeBookings.map(b => `
+                <div class="flex flex-wrap justify-between items-center gap-2 p-2.5 rounded-xl bg-[#fdf6f3] border border-[#ead5cc] text-xs">
+                    <div>
+                        <p class="font-bold text-[#241916]">${escapeHtml(b.name)} (${escapeHtml(b.phone)}) — <span class="text-[#9b523e]">${escapeHtml(b.date)} | ${escapeHtml(b.time)}</span></p>
+                        <p class="text-[11px] text-stone-600">${escapeHtml(b.masterLabel)} • ${escapeHtml(b.service)} (${escapeHtml(b.price)})</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="toggleDoneBooking(${b.id})" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer ${b.status === 'done' ? 'bg-emerald-600 text-white' : 'bg-white border border-emerald-600 text-emerald-700'}">
+                            ${b.status === 'done' ? 'Bajarildi' : 'Bajarish'}
+                        </button>
+                        <button onclick="releaseBookingSlot(${b.id})" class="px-2.5 py-1 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-[11px] font-semibold cursor-pointer">
+                            Bo‘shatish
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleDoneBooking(id) {
+            const item = appData.bookings.find(b => b.id === id);
+            if (item) {
+                item.status = item.status === 'done' ? 'new' : 'done';
+                persistData();
+                renderAdminBookings();
+            }
+        }
+
+        function releaseBookingSlot(id) {
+            appData.bookings = appData.bookings.filter(b => b.id !== id);
+            persistData();
+            renderAdminBookings();
+            renderPage();
+        }
+
+        function addServiceRow(name = "", duration = "45 daqiqa", desc = "", price = "") {
+            const div = document.createElement('div');
+            div.className = "grid grid-cols-12 gap-2 items-center adm-service-row";
+            div.innerHTML = `
+                <input type="text" placeholder="Xizmat nomi" value="${escapeHtml(name)}" class="col-span-4 bg-[#fdf6f3] border border-[#e3cbc1] rounded-lg px-2 py-1.5 text-xs s-name">
+                <input type="text" placeholder="Vaqt (45 daqiqa)" value="${escapeHtml(duration)}" class="col-span-3 bg-[#fdf6f3] border border-[#e3cbc1] rounded-lg px-2 py-1.5 text-xs s-duration">
+                <input type="text" placeholder="Narxi" value="${escapeHtml(price)}" class="col-span-4 bg-[#fdf6f3] border border-[#e3cbc1] rounded-lg px-2 py-1.5 text-xs s-price">
+                <button onclick="this.parentElement.remove()" class="col-span-1 text-red-500 hover:text-red-700 font-bold text-base cursor-pointer">&times;</button>
+                <input type="hidden" value="${escapeHtml(desc)}" class="s-desc">
+            `;
+            document.getElementById('adm-services-container').appendChild(div);
+        }
+
+        function addMasterRow(name = "", role = "", photo = "", works = [], timesStr = "10:00, 12:00, 15:00") {
+            const div = document.createElement('div');
+            div.className = "p-3 rounded-2xl bg-[#fdf6f3] border border-[#ead5cc] space-y-2.5 adm-master-row";
+            div.dataset.works = JSON.stringify(Array.isArray(works) ? works : []);
+
+            div.innerHTML = `
+                <div class="grid grid-cols-12 gap-2 items-center">
+                    <input type="text" placeholder="Usta ismi" value="${escapeHtml(name)}" class="col-span-5 bg-white border border-[#e3cbc1] rounded-lg px-2.5 py-1.5 text-xs m-name">
+                    <input type="text" placeholder="Mutaxassisligi" value="${escapeHtml(role)}" class="col-span-6 bg-white border border-[#e3cbc1] rounded-lg px-2.5 py-1.5 text-xs m-role">
+                    <button onclick="this.closest('.adm-master-row').remove()" class="col-span-1 text-red-500 hover:text-red-700 font-bold text-base text-center cursor-pointer">&times;</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
+                    <input type="text" placeholder="Avatar rasm havolasi (ixtiyoriy)" value="${escapeHtml(photo)}" class="bg-white border border-[#e3cbc1] rounded-lg px-2.5 py-1.5 text-xs m-photo">
+                    <label class="text-[11px] bg-white border border-[#e3cbc1] rounded-lg px-2.5 py-1.5 text-stone-700 cursor-pointer hover:bg-[#faf0eb] text-center font-semibold">
+                        <i class="fas fa-upload mr-1 text-[#b3644e]"></i> Bajargan ish rasmini yuklash
+                        <input type="file" accept="image/*" multiple class="hidden" onchange="handleWorkPhotosUpload(this)">
+                    </label>
+                </div>
+                <div class="m-works-preview flex flex-wrap gap-2"></div>
+                <div>
+                    <label class="text-[11px] text-stone-500">Shu ustaning bo‘sh vaqtlari (vergul bilan):</label>
+                    <input type="text" placeholder="09:30, 11:00, 14:00, 17:00" value="${escapeHtml(timesStr)}" class="w-full bg-white border border-[#e3cbc1] rounded-lg px-2.5 py-1.5 text-xs m-times mt-0.5">
+                </div>
+            `;
+            document.getElementById('adm-masters-container').appendChild(div);
+            renderRowWorkThumbs(div);
+        }
+
+        function renderRowWorkThumbs(row) {
+            const works = JSON.parse(row.dataset.works || "[]");
+            const box = row.querySelector('.m-works-preview');
+            if (!works.length) {
+                box.innerHTML = `<span class="text-[10px] text-stone-400">Ish namunalari yuklanmagan</span>`;
+                return;
+            }
+            box.innerHTML = works.map((src, idx) => `
+                <div class="relative w-12 h-12 rounded-lg overflow-hidden border border-[#e3cbc1]">
+                    <img src="${escapeHtml(src)}" class="w-full h-full object-cover">
+                    <button type="button" onclick="removeWorkPhoto(this, ${idx})" class="absolute top-0 right-0 bg-black/70 text-white text-[10px] leading-none px-1 py-0.5 cursor-pointer">&times;</button>
+                </div>
+            `).join('');
+        }
+
+        function removeWorkPhoto(btn, idx) {
+            const row = btn.closest('.adm-master-row');
+            const works = JSON.parse(row.dataset.works || "[]");
+            works.splice(idx, 1);
+            row.dataset.works = JSON.stringify(works);
+            renderRowWorkThumbs(row);
+        }
+
+        function handleWorkPhotosUpload(fileInput) {
+            const files = Array.from(fileInput.files || []);
+            if (!files.length) return;
+            const row = fileInput.closest('.adm-master-row');
+            const works = JSON.parse(row.dataset.works || "[]");
+
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const maxSide = 600;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxSide || h > maxSide) {
+                            if (w > h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+                            else { w = Math.round((w * maxSide) / h); h = maxSide; }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        works.push(canvas.toDataURL('image/jpeg', 0.75));
+                        row.dataset.works = JSON.stringify(works);
+                        renderRowWorkThumbs(row);
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+            fileInput.value = "";
+        }
+
+        function collectFormData() {
+            const services = [];
+            document.querySelectorAll('.adm-service-row').forEach(row => {
+                const name = row.querySelector('.s-name').value.trim();
+                const duration = row.querySelector('.s-duration').value.trim() || "45 daqiqa";
+                const desc = row.querySelector('.s-desc').value.trim();
+                const price = row.querySelector('.s-price').value.trim();
+                if (name) services.push({ name, duration, desc, price });
+            });
+
+            const masters = [];
+            document.querySelectorAll('.adm-master-row').forEach(row => {
+                const name = row.querySelector('.m-name').value.trim();
+                const role = row.querySelector('.m-role').value.trim();
+                const photo = row.querySelector('.m-photo').value.trim();
+                const works = JSON.parse(row.dataset.works || "[]");
+                const times = row.querySelector('.m-times').value
+                    .split(',')
+                    .map(t => t.trim())
+                    .filter(Boolean);
+                if (name) masters.push({ name, role, photo, works, times });
+            });
+
+            return {
+                salonName: document.getElementById('adm-salon-name').value.trim() || "GO‘ZALLIK SALONI",
+                salonSub: document.getElementById('adm-salon-sub').value.trim(),
+                salonPhone: document.getElementById('adm-salon-phone').value.trim(),
+                address: document.getElementById('adm-address').value.trim(),
+                mapUrl: document.getElementById('adm-map-url').value.trim(),
+                igUrl: document.getElementById('adm-ig-url').value.trim(),
+                tgUrl: document.getElementById('adm-tg-url').value.trim(),
+                pin: document.getElementById('adm-pin').value.trim() || "1234",
+                botToken: document.getElementById('adm-bot-token').value.trim(),
+                chatId: document.getElementById('adm-chat-id').value.trim(),
+                services,
+                masters,
+                bookings: appData.bookings
+            };
+        }
+
+        function saveAdminSettings() {
+            appData = collectFormData();
+            persistData();
+            selectedServiceIndex = null;
+            selectedMasterIndex = null;
+            selectedTime = "";
+            renderPage();
+            closeModal('admin-modal');
+            alert("Barcha o‘zgarishlar saqlandi!");
+        }
+
+        async function testTelegram() {
+            const token = document.getElementById('adm-bot-token').value.trim();
+            const chatId = document.getElementById('adm-chat-id').value.trim();
+            if (!token || !chatId) {
+                alert("Avval Bot Token va Chat ID ni kiriting!");
+                return;
+            }
+            try {
+                const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        text: "✅ *Tabriklaymiz!* Go‘zallik saloni onlayn bron sayti Telegramga muvaffaqiyatli ulandi.",
+                        parse_mode: 'Markdown'
+                    })
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    alert("Muvaffaqiyatli! Telegramingizga test xabari bordi.");
+                } else {
+                    alert("Xatolik: " + data.description + "\n\nEslatma: Yaratgan botingizga kirib /start bosganingizga ishonch hosil qiling.");
+                }
+            } catch (e) {
+                alert("Tarmoq xatoligi yuz berdi.");
+            }
+        }
+
+        function exportHtmlFile() {
+            appData = collectFormData();
+            persistData();
+            renderPage();
+
+            let htmlContent = document.documentElement.outerHTML;
+            const newDefaultStr = `const DEFAULT_DATA = ${JSON.stringify(appData, null, 4)};`;
+            htmlContent = htmlContent.replace(/const DEFAULT_DATA = \{[\s\S]*?\};/, newDefaultStr);
+
+            const blob = new Blob(["<!DOCTYPE html>\n" + htmlContent], { type: "text/html;charset=utf-8" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "index.html";
+            link.click();
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            document.getElementById(id).classList.remove('flex');
+        }
+
+        renderPage();
+    </script>
+</body>
+</html>
